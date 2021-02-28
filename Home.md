@@ -1,0 +1,1 @@
+* [Installing leidenAlg for Mac OS](https://github.com/kharchenkolab/leidenAlg/wiki/Installing-leidenAlg-for-Mac-OS)

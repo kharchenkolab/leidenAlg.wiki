@@ -6,7 +6,15 @@ install.packages('leidenAlg')
 
 This is the way we would recommend users install `leidenAlg`. 
 
+## Troubleshooting
+
+**Note:** Mac OS users have reported issues installing `leidenAlg` whereby error states that thethe shared object `igraph.so` cannot be found. 
+
+
+
 *********************
+
+## Installing from Source
 
 Before leidenAlg was on CRAN, users had to install the package from source, either using 
 

@@ -6,11 +6,38 @@ install.packages('leidenAlg')
 
 This is the way we would recommend users install `leidenAlg`. 
 
-## Troubleshooting
+## Troubleshooting 
 
-**Note:** Mac OS users have reported issues installing `leidenAlg` whereby error states that thethe shared object `igraph.so` cannot be found. 
+Mac OS users have reported issues installing `leidenAlg` whereby error states that the shared object `igraph.so` cannot be found. 
 
+**Note:** This shared object `igraph.so` is created when igraph is installed correctly. Upon compilation/installation, the R package `leidenAlg` needs to [link to this shared object](https://github.com/kharchenkolab/leidenAlg/blob/main/src/Makevars#L6-L10) in order to install properly. 
 
+Here's how to troubleshoot (and hopefully solve) this issue if it arises:
+
+1. In order to fix this error, make sure that you the user have indeed installed `igraph` correctly. Users must have the associated system libraries installed correctly (e.g. `libxml2`). For details see the installation instructions for the igraph R package [here](https://igraph.org/r/).
+
+2. We'll use `install_name_tool` to change the dynamic library install names. (Mac OS users have this command line tool installed by default.) That's the operation the Makevars file is meant to perform for Mac OS users upon installation (see [here](https://github.com/kharchenkolab/leidenAlg/blob/main/src/Makevars#L6-L10)). Steps A-C below should guide you in fixing this. 
+
+    **(A)** First find the path where you're using R. On the command line, type `which R`. You'll see something like the path `/usr/local/bin/R`. 
+
+    **(B)** Assuming your path is `/usr/local/bin/R`, now run the command: 
+
+    ```
+    echo 'library(igraph); cat(system.file("libs", package="igraph"))' | /usr/local/bin/R --vanilla --slave
+    ```
+
+    (Naturally, change `/usr/local/bin/R` with your location of R.)
+    
+    This should give the location of the shared objects compiled when installing igraph. (For an example, here is an example output of the above command: `/Library/Frameworks/R.framework/Versions/4.1/Resources/library/igraph/libs`)
+
+    **(C)** There should be the shared object `igraph.so` at that location. Assuming the path above is `/Library/Frameworks/R.framework/Versions/4.1/Resources/library/igraph/libs`, run the following command:
+
+    ```
+    install_name_tool -id '@rpath/igraph.so'  /Library/Frameworks/R.framework/Versions/4.1/Resources/library/igraph/libs/igraph.so
+    ```
+    (Naturally, change `/Library/Frameworks/R.framework/Versions/4.1/Resources/library/igraph/libs/` with whatever output was given above.) 
+
+    Now, try re-installing `leidenAlg`. 
 
 *********************
 

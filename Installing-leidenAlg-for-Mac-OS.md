@@ -8,13 +8,13 @@ This is the way we would recommend users install `leidenAlg`.
 
 ## Troubleshooting 
 
-Mac OS users have reported issues installing `leidenAlg` whereby error states that the shared object `igraph.so` cannot be found. 
+Mac OS users have reported issues installing `leidenAlg` whereby the error states that the shared object `igraph.so` cannot be found. 
 
 **Note:** This shared object `igraph.so` is created when igraph is installed correctly. Upon compilation/installation, the R package `leidenAlg` needs to [link to this shared object](https://github.com/kharchenkolab/leidenAlg/blob/main/src/Makevars#L6-L10) in order to install properly. 
 
 Here's how to troubleshoot (and hopefully solve) this issue if it arises:
 
-1. In order to fix this error, make sure that you the user have indeed installed `igraph` correctly. Users must have the associated system libraries installed correctly (e.g. `libxml2`). For details see the installation instructions for the igraph R package [here](https://igraph.org/r/).
+1. In order to fix this error, make sure that you have indeed installed `igraph` correctly. Users must have the associated system libraries installed correctly (e.g. `libxml2`)x. For details see the installation instructions for the igraph R package [here](https://igraph.org/r/).
 
 2. We'll use `install_name_tool` to change the dynamic library install names. (Mac OS users have this command line tool installed by default.) That's the operation the Makevars file is meant to perform for Mac OS users upon installation (see [here](https://github.com/kharchenkolab/leidenAlg/blob/main/src/Makevars#L6-L10)). Steps A-C below should guide you in fixing this. 
 

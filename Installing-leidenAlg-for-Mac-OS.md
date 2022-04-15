@@ -80,7 +80,7 @@ FLIBS=-L$(GCCBASE)/lib/gcc/9/ -lm
 
 ## Troubleshooting 
 
-*Note:* This is relevant for the package `leidenAlg` versions <= 1.0.2. Since version 1.0.3, this specific set of instructions is no longer valid.
+**Note:** This is relevant for the package `leidenAlg` versions <= 1.0.2. Since version 1.0.3, this specific set of instructions is no longer valid.
 
 Mac OS users have reported issues installing `leidenAlg` whereby the error states that the shared object `igraph.so` cannot be found. 
 
